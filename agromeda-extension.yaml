@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: galeria-inteligente
+version: 1.0.0
+publisher: agromeda
+display_name:
+  es: Galería Inteligente
+  en: Smart Gallery
+description:
+  es: Galería de fotos por parcela con clasificación AI y comparativas temporales.
+  en: Per-parcel photo gallery with AI classification and temporal comparisons.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-galeria-inteligente
+
+categories:
+  - knowledge
+  - precision_tech
+
+min_app_version: "2.0.0"
+target_size_kb_max: 4096
+
+permissions:
+  - read:active_parcel
+  - read:gallery
+  - write:gallery
+  - device:camera
+  - ai_chat:context
+  - storage:local
+
+pricing:
+  model: free
+
+contributes:
+  sidebar_entries:
+    - id: gallery_main
+      label: { es: Galería, en: Gallery }
+      icon: photo_library
+      route: /galeria
+      order: 90
+  screens:
+    - id: gallery_home
+      route: /galeria
+      runtime: webview
+      entry: web/index.html
+      title: { es: Galería Inteligente, en: Smart Gallery }
+  milpa_topics:
+    - knowledge/galeria-clasificacion.milpa-pack.yaml
